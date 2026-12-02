@@ -4,7 +4,7 @@ Independent security and privacy risk assessments of open-source software, writt
 
 **Current assessment:** [Plausible Analytics Community Edition](assessments/plausible-ce/), a privacy-focused, self-hostable web analytics tool.
 
-> Status: in progress. Phase 0 (engagement setup) is done; see the [decision log](docs/decisions.md).
+> Status: in progress. Phase 0 (engagement setup) and Phase 1 (foundations: [scoring scales](assessments/plausible-ce/methodology/risk-scoring.md), local lab, [scoping memo](assessments/plausible-ce/01-scoping-memo.md)) are done. See the [decision log](docs/decisions.md).
 
 ## What this assessment answers
 
@@ -37,7 +37,7 @@ Plausible says it is GDPR compliant without cookies or consent banners. This ass
 
 | # | Deliverable | Status |
 |---|---|---|
-| 1 | [Scoping memo](assessments/plausible-ce/01-scoping-memo.md) | Not started |
+| 1 | [Scoping memo](assessments/plausible-ce/01-scoping-memo.md) | Done |
 | 2 | [Data flow diagram](assessments/plausible-ce/02-data-flow-diagram.md) | Not started |
 | 3 | [Threat model](assessments/plausible-ce/03-threat-model.md) | Not started |
 | 4 | [Risk register](assessments/plausible-ce/04-risk-register.md) | Not started |
