@@ -1,0 +1,138 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.trk{display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.trk-head{display:flex;flex-wrap:wrap;gap:var(--cds-gap-lg);align-items:end;justify-content:space-between}
+.trk-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.trk-lede{color:var(--color-fg-muted);margin:6px 0 0;max-width:62ch}
+.trk-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:var(--cds-gap-md);min-width:min(100%,520px)}
+.trk-fig{display:flex;flex-direction:column;gap:2px}
+.trk-fig b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3.4vw,36px);font-variant-numeric:tabular-nums;line-height:1.1}
+.trk-fig span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.trk-route{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);overflow:hidden;min-height:180px}
+.trk-st{position:relative;padding:var(--cds-pad-lg);border-right:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:6px}
+.trk-st:last-child{border-right:0}
+.trk-st.cur{box-shadow:inset 0 3px 0 0 var(--trk-accent)}
+.trk-st .ph{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.trk-st .nm{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-heading);line-height:1.2}
+.trk-st .pc{font-family:var(--font-anthropic-serif);font-size:30px;font-variant-numeric:tabular-nums;line-height:1}
+.trk-bar{height:8px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden;display:flex}
+.trk-bar i{display:block;height:100%}
+.trk-st .meta{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.trk-st .badge{align-self:flex-start;font-size:var(--cds-font-size-caption);padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line)}
+.trk-cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:var(--cds-gap-xl);align-items:start}
+.trk-cols h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.trk-tablewrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.trk-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.trk-table th,.trk-table td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:middle}
+.trk-table thead th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.trk-table tr.grp th{background:var(--color-panel);font-weight:var(--cds-font-weight-medium)}
+.trk-table td.due{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.trk-table td.who{color:var(--color-fg-muted);white-space:nowrap}
+.trk-pill{font:inherit;font-size:var(--cds-font-size-caption);border-radius:999px;padding:2px 10px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer;white-space:nowrap}
+.trk-pill[data-s="done"]{border-color:var(--color-ok);color:var(--color-ok)}
+.trk-pill[data-s="in_progress"]{border-color:var(--color-warn);color:var(--color-warn)}
+.trk-pill:disabled{cursor:default}
+.trk-next{display:flex;flex-direction:column;gap:var(--cds-gap-sm);margin:0;padding:0;list-style:none}
+.trk-next li{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);padding:var(--cds-pad-md)}
+.trk-next li b{display:block}
+.trk-next li span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.trk-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+@media (max-width:760px){.trk-cols{grid-template-columns:minmax(0,1fr)}.trk-st{border-right:0;border-bottom:1px solid var(--color-border-line)}.trk-figs{min-width:0}}
+</style>
+
+<div class="trk" id="tracker">
+  <header class="trk-head" id="summary">
+    <div>
+      <h1>Plausible CE security and privacy risk assessment</h1>
+      <p class="trk-lede">Independent assessment of Plausible Analytics Community Edition against GDPR, ISO 27001:2022 and the CISA KEV catalogue. <span data-draw="lede" class="dash-skeleton">—</span></p>
+    </div>
+    <div class="trk-figs">
+      <div class="trk-fig" id="fig-progress"><b data-draw="pct" data-source="totals" data-field="pct" data-row="0" class="dash-skeleton">—</b><span>overall progress</span></div>
+      <div class="trk-fig" id="fig-done"><b data-draw="done" data-source="totals" data-field="done" data-row="0" class="dash-skeleton">—</b><span>items done</span></div>
+      <div class="trk-fig" id="fig-doing"><b data-draw="doing" data-source="totals" data-field="doing" data-row="0" class="dash-skeleton">—</b><span>in progress</span></div>
+    </div>
+  </header>
+
+  <section id="route" aria-label="Progress by phase">
+    <div class="trk-route" data-draw="route" data-source="phases"></div>
+  </section>
+
+  <div class="trk-cols">
+    <section id="work">
+      <h2>Work items</h2>
+      <div class="trk-tablewrap">
+        <table class="trk-table" data-source="work" data-row-key="id">
+          <thead><tr><th data-field="item">Item</th><th data-field="owner">Who</th><th data-field="due">Target</th><th data-field="status">Status</th></tr></thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+      <p class="trk-note" id="unsaved" hidden>That change wasn’t saved. Only editors of this page can update progress.</p>
+      <p class="trk-note">Click a status to move it on: not started → in progress → done. Target dates are the plan, not commitments.</p>
+    </section>
+    <aside id="next">
+      <h2>Up next</h2>
+      <ul class="trk-next" data-draw="next" data-source="work"></ul>
+    </aside>
+  </div>
+</div>
+
+<script>
+const LABEL={not_started:'Not started',in_progress:'In progress',done:'Done'};
+const NEXT={not_started:'in_progress',in_progress:'done',done:'not_started'};
+const fmtDate=d3.utcFormat('%-d %b');
+const parseDate=d3.utcParse('%Y-%m-%d');
+
+dash.calc('totals',{inputs:['work'],title:'Overall progress',description:'Items done, items in progress, and percent complete, where an item in progress counts as half.',
+  fn:(work)=>{const total=work.length;const done=work.filter(r=>r.status==='done').length;const doing=work.filter(r=>r.status==='in_progress').length;
+    return [{total,done,doing,pct:total?Math.round(100*(done+doing*0.5)/total):0}];}});
+
+dash.calc('phases',{inputs:['work'],title:'Progress by phase',description:'Per phase: items, items done, items in progress, percent complete (in progress counts as half) and the latest target date.',
+  fn:(work)=>{const by=d3.group(work,r=>Number(r.phase));return [...by.keys()].sort((a,b)=>a-b).map(p=>{const rs=by.get(p);const done=rs.filter(r=>r.status==='done').length;const doing=rs.filter(r=>r.status==='in_progress').length;
+    return {phase:p,name:rs[0].phaseName,total:rs.length,done,doing,pct:Math.round(100*(done+doing*0.5)/rs.length),due:d3.max(rs,r=>r.due)};});}});
+
+function settle(el,ok){el.classList.toggle('dash-skeleton',!ok);}
+['pct','done','doing'].forEach(k=>dash.draw(k,(el)=>{const t=dash.data('totals');if(t.status!=='ok'||!t.data||!t.data.length){el.textContent='—';settle(el,t.status==='loading'?false:true);if(t.status==='loading')el.classList.add('dash-skeleton');return;}
+  const v=t.data[0][k];el.textContent=k==='pct'?v+'%':String(v);settle(el,true);}));
+
+dash.draw('lede',(el)=>{const t=dash.data('phases');if(t.status!=='ok'||!t.data||!t.data.length){el.textContent=t.status==='loading'?'':'';el.classList.toggle('dash-skeleton',t.status==='loading');return;}
+  el.classList.remove('dash-skeleton');const cur=t.data.find(p=>p.pct<100);
+  el.textContent=cur?`Now in phase ${cur.phase}, ${cur.name.toLowerCase()}: ${cur.done} of ${cur.total} items done, target ${fmtDate(parseDate(cur.due))}.`:'All phases complete.';});
+
+dash.draw('route',(el)=>{const t=dash.data('phases');el.replaceChildren();
+  if(t.status!=='ok'){const p=document.createElement('p');p.className='trk-note';p.style.padding='16px';p.textContent=t.status==='error'?'Progress by phase could not load.':'';el.append(p);return;}
+  const cur=t.data.find(p=>p.pct<100);const accent=dash.colors[0];el.style.setProperty('--trk-accent',accent);
+  t.data.forEach(p=>{const st=document.createElement('div');st.className='trk-st'+(cur&&cur.phase===p.phase?' cur':'');
+    const ph=document.createElement('div');ph.className='ph';ph.textContent='Phase '+p.phase;
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=p.name;
+    const pc=document.createElement('div');pc.className='pc';pc.textContent=p.pct+'%';pc.dataset.source='phases';pc.dataset.field='pct';pc.dataset.where='phase='+p.phase;
+    const bar=document.createElement('div');bar.className='trk-bar';bar.setAttribute('role','img');bar.setAttribute('aria-label',`${p.done} done and ${p.doing} in progress of ${p.total}`);
+    const a=document.createElement('i');a.style.width=(100*p.done/p.total)+'%';a.style.background=accent;
+    const b=document.createElement('i');b.style.width=(100*p.doing/p.total)+'%';b.style.background=accent;b.style.opacity='.4';bar.append(a,b);
+    const meta=document.createElement('div');meta.className='meta';meta.textContent=`${p.done} of ${p.total} done · target ${fmtDate(parseDate(p.due))}`;
+    const badge=document.createElement('span');badge.className='badge';badge.textContent=p.pct===100?'Complete':(cur&&cur.phase===p.phase?'Current':'Upcoming');
+    st.append(ph,nm,pc,bar,meta,badge);el.append(st);});});
+
+async function saveStatus(id,status){let ok=true;
+  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db)throw new Error('no db');await db.doc('data/project/work/'+id).update({status});}catch(e){ok=false;}
+  document.querySelectorAll('#unsaved').forEach(p=>{p.hidden=ok;});}
+
+dash.draw('rows',(tb)=>{const w=dash.data('work');tb.replaceChildren();
+  if(w.status!=='ok'){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.className='trk-note';td.textContent=w.status==='error'?'Work items could not load.':'Loading…';tr.append(td);tb.append(tr);return;}
+  const rows=[...w.data].sort((a,b)=>Number(a.order)-Number(b.order));let last=null;
+  rows.forEach(r=>{if(r.phase!==last){last=r.phase;const g=document.createElement('tr');g.className='grp';const th=document.createElement('th');th.colSpan=4;th.textContent=`Phase ${r.phase} · ${r.phaseName}`;g.append(th);tb.append(g);}
+    const tr=document.createElement('tr');tr.dataset.key=r.id;
+    const c1=document.createElement('td');c1.textContent=r.item;
+    const c2=document.createElement('td');c2.className='who';c2.textContent=r.owner;
+    const c3=document.createElement('td');c3.className='due';c3.textContent=r.due?fmtDate(parseDate(r.due)):'';
+    const c4=document.createElement('td');const btn=document.createElement('button');btn.type='button';btn.className='trk-pill';btn.dataset.s=r.status;btn.textContent=LABEL[r.status]||r.status;
+    btn.setAttribute('aria-label',`${r.item}: ${LABEL[r.status]}. Click to set ${LABEL[NEXT[r.status]]}`);
+    btn.addEventListener('click',()=>{btn.disabled=true;saveStatus(r.id,NEXT[r.status]||'not_started').finally(()=>{btn.disabled=false;});});
+    c4.append(btn);tr.append(c1,c2,c3,c4);tb.append(tr);});});
+
+dash.draw('next',(ul)=>{const w=dash.data('work');ul.replaceChildren();if(w.status!=='ok')return;
+  const open=[...w.data].filter(r=>r.status!=='done').sort((a,b)=>(a.status==='in_progress'?0:1)-(b.status==='in_progress'?0:1)||Number(a.order)-Number(b.order)).slice(0,4);
+  if(!open.length){const li=document.createElement('li');li.textContent='Everything is done.';ul.append(li);return;}
+  open.forEach(r=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=r.item;const s=document.createElement('span');
+    s.textContent=`${LABEL[r.status]} · Phase ${r.phase} · target ${r.due?fmtDate(parseDate(r.due)):'—'}`;li.append(b,s);ul.append(li);});});
+</script>
