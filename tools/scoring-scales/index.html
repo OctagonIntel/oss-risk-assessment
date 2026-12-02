@@ -1,0 +1,226 @@
+<title>Risk Scoring Scales</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: workpaper binder, same family as the decision log. Sticky section index left, one workpaper per scale on the right. */
+:root{
+  --bg:#f3f5f7; --paper:#ffffff; --ink:#18212b; --muted:#5b6876; --line:#d9dfe6;
+  --accent:#1f4fa3; --accent-soft:#e6edf9; --tick:#1d7a46; --tick-soft:#e3f3ea;
+  --low:#d8efe1; --med:#fbecc4; --high:#f9d3b4; --crit:#f2b5b5; --bandink:#18212b;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --paper:#161d25; --ink:#e4e9ef; --muted:#93a1b0; --line:#2a3440;
+  --accent:#7aa5f0; --accent-soft:#1c2a40; --tick:#5cc48b; --tick-soft:#173226;
+  --low:#1d3a2a; --med:#40361a; --high:#4a2e1c; --crit:#4d2224; --bandink:#e4e9ef; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --paper:#161d25; --ink:#e4e9ef; --muted:#93a1b0; --line:#2a3440;
+  --accent:#7aa5f0; --accent-soft:#1c2a40; --tick:#5cc48b; --tick-soft:#173226;
+  --low:#1d3a2a; --med:#40361a; --high:#4a2e1c; --crit:#4d2224; --bandink:#e4e9ef; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+header.top{max-width:1180px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+h1{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.1;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:64ch;margin:.4rem 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.save{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}
+nav.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px}
+nav.index a{display:grid;grid-template-columns:52px 1fr 18px;gap:6px;text-decoration:none;color:var(--ink);padding:6px 8px;border-radius:6px;font-size:.88rem}
+nav.index a:hover{background:var(--accent-soft)}
+.ref{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.tk{font-family:var(--mono);color:var(--tick);font-weight:600;text-align:center}
+main{display:flex;flex-direction:column;gap:22px;min-width:0}
+section.wp{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0;scroll-margin-top:16px}
+.wphead{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+h2{font-family:var(--display);font-weight:600;font-size:1.35rem;margin:0}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.chip.ok{background:var(--tick-soft);color:var(--tick)}
+.ctx{color:var(--muted);font-size:.9rem;max-width:74ch;margin:.5rem 0 10px}
+ul.prompts{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.86rem;display:flex;flex-direction:column;gap:2px;max-width:80ch}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+thead th{font-family:var(--display);font-weight:600;background:var(--bg)}
+th.lvl{font-family:var(--mono);width:56px;text-align:center;vertical-align:middle;font-size:1.1rem}
+table.imp{min-width:900px}
+table.imp td{min-width:190px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.78rem;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.field .hint{font-size:.82rem;color:var(--muted)}
+.grid5{display:grid;grid-template-columns:auto repeat(5,minmax(44px,64px));gap:3px;align-items:stretch;font-family:var(--mono);font-variant-numeric:tabular-nums;width:max-content;max-width:100%}
+.grid5 .c{display:flex;align-items:center;justify-content:center;border-radius:4px;min-height:40px;color:var(--bandink);font-weight:500}
+.grid5 .ax{color:var(--muted);font-size:.78rem;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.b-low{background:var(--low)} .b-med{background:var(--med)} .b-high{background:var(--high)} .b-crit{background:var(--crit)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;margin-top:12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.split{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.copybox{width:100%;min-height:220px;font-family:var(--mono);font-size:.8rem;margin-top:10px}
+@media (max-width:820px){.wrap,.split{grid-template-columns:1fr} nav.index{position:static;flex-direction:row;flex-wrap:wrap}}
+</style>
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Phase 1 · Method</div>
+    <h1>Risk Scoring Scales</h1>
+    <p class="lede">Define what each likelihood and impact level means for Plausible CE. Every risk score in the register points back to these definitions, so make each level concrete enough that two people would pick the same number.</p>
+  </div>
+  <div class="actions">
+    <span class="save" id="saveState">Loading…</span>
+    <button id="copyBtn">Copy as Markdown</button>
+    <button id="dlBtn" class="primary" hidden>Download risk-scoring.md</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="index" aria-label="Sections">
+    <a href="#settings"><span class="ref">S 1.1</span><span>Ground rules</span><span class="tk" id="tk-settings"></span></a>
+    <a href="#likelihood"><span class="ref">S 1.2</span><span>Likelihood</span><span class="tk" id="tk-likelihood"></span></a>
+    <a href="#impact"><span class="ref">S 1.3</span><span>Impact</span><span class="tk" id="tk-impact"></span></a>
+    <a href="#bands"><span class="ref">S 1.4</span><span>Bands</span><span class="tk" id="tk-bands"></span></a>
+    <a href="#limits"><span class="ref">S 1.5</span><span>Limitations</span><span class="tk" id="tk-limits"></span></a>
+  </nav>
+  <main>
+    <section class="wp" id="settings">
+      <div class="wphead"><h2><span class="ref">S 1.1 </span>Ground rules</h2><span class="chip" id="chip-settings">Open</span></div>
+      <p class="ctx">Settle these first. They decide how you read every level below.</p>
+      <div class="fields">
+        <div class="field"><label for="horizon">Time horizon for likelihood</label><span class="hint">Over what period is "likely" judged?</span>
+          <select id="horizon"><option value="">Choose…</option><option>Within 12 months</option><option>Within 3 years</option><option>Over the life of the installed version</option></select></div>
+        <div class="field"><label for="perspective">Whose impact counts</label><span class="hint">Whose loss sets the impact level?</span>
+          <select id="perspective"><option value="">Choose…</option><option>The person or company that self-hosts</option><option>The website visitors being tracked</option><option>Whichever of the two is harmed more</option></select></div>
+        <div class="field"><label for="tiebreak">When a score sits between two levels</label><span class="hint">Your rule for borderline calls</span>
+          <select id="tiebreak"><option value="">Choose…</option><option>Pick the higher level and flag it as borderline</option><option>Pick the lower level and flag it as borderline</option><option>Pick the level the evidence best supports, and write why</option></select></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="groundNotes">Why these rules</label><textarea id="groundNotes" placeholder="One or two sentences on each choice."></textarea></div>
+    </section>
+
+    <section class="wp" id="likelihood">
+      <div class="wphead"><h2><span class="ref">S 1.2 </span>Likelihood</h2><span class="chip" id="chip-likelihood">Open</span></div>
+      <p class="ctx">How probable it is that the risk happens within your time horizon. Anchor each level to evidence you can actually check.</p>
+      <ul class="prompts">
+        <li>What access does an attacker need at each level: anyone on the internet, a logged-in user, someone on the server?</li>
+        <li>Does a public exploit exist? Is the vulnerability in the CISA KEV catalogue, and what is its EPSS score?</li>
+        <li>For privacy risks that need no attacker (for example over-retention), what makes them more or less likely?</li>
+        <li>Can you give a rough frequency or probability for each level, even a wide range?</li>
+      </ul>
+      <div class="tblwrap"><table><thead><tr><th>Level</th><th style="width:22%">Name</th><th>Definition and evidence that puts a risk here</th></tr></thead><tbody id="likBody"></tbody></table></div>
+    </section>
+
+    <section class="wp" id="impact">
+      <div class="wphead"><h2><span class="ref">S 1.3 </span>Impact</h2><span class="chip" id="chip-impact">Open</span></div>
+      <p class="ctx">The impact of a risk is the highest level it reaches in any of the four columns. Describe each cell with something specific to Plausible: its data, its users, its visitors.</p>
+      <ul class="prompts">
+        <li><b>Confidentiality:</b> which data leaks (aggregate stats, raw events, account emails, API keys), and how much of it?</li>
+        <li><b>Integrity:</b> falsified stats, or a tampered tracking script served to every visitor's browser?</li>
+        <li><b>Availability:</b> how long are stats lost or the dashboard down, and does it affect the tracked websites?</li>
+        <li><b>Privacy harm:</b> can visitors be re-identified or followed across sites? How many people, and can they exercise their GDPR rights?</li>
+      </ul>
+      <div class="tblwrap"><table class="imp"><thead><tr><th>Level</th><th>Name</th><th>Confidentiality</th><th>Integrity</th><th>Availability</th><th>Privacy harm to individuals</th></tr></thead><tbody id="impBody"></tbody></table></div>
+    </section>
+
+    <section class="wp" id="bands">
+      <div class="wphead"><h2><span class="ref">S 1.4 </span>Bands</h2><span class="chip" id="chip-bands">Open</span></div>
+      <p class="ctx">Score = likelihood × impact. These are the bands from your Phase 0 decision. Only 14 distinct scores are possible, and nothing scores 17–19 or 21–24, so the jump from high to critical is large.</p>
+      <div class="split">
+        <div>
+          <div class="grid5" id="grid" role="img" aria-label="5 by 5 scoring grid coloured by band"></div>
+          <div class="legend"><span><i class="b-low"></i>Low 1–4</span><span><i class="b-med"></i>Medium 5–9</span><span><i class="b-high"></i>High 10–16</span><span><i class="b-crit"></i>Critical 20–25</span></div>
+        </div>
+        <div class="fields" style="grid-template-columns:1fr">
+          <div class="field"><label for="bandAction">What each band means for the maintainers</label><span class="hint">For example: critical = fix before next release; low = note only.</span><textarea id="bandAction"></textarea></div>
+          <div class="field"><label for="appetite">Reference risk appetite</label><span class="hint">Which band is acceptable without treatment? This is the assumption you state in the scoping memo.</span><textarea id="appetite"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp" id="limits">
+      <div class="wphead"><h2><span class="ref">S 1.5 </span>Known limitations</h2><span class="chip" id="chip-limits">Open</span></div>
+      <ul class="prompts">
+        <li>Multiplying ranks treats them as measurements. Where could that mislead a reader?</li>
+        <li>Which of your definitions rely most on your own judgement?</li>
+        <li>What would you change if you had real incident or loss data?</li>
+      </ul>
+      <textarea id="limitations" style="min-height:110px"></textarea>
+    </section>
+  </main>
+</div>
+<div style="max-width:1180px;margin:0 auto"><textarea id="copyFallback" class="copybox" hidden readonly aria-label="Scales Markdown"></textarea></div>
+
+<script>
+const DIMS=[["conf","Confidentiality"],["integ","Integrity"],["avail","Availability"],["priv","Privacy harm to individuals"]];
+const LS="scoring-scales-v1";
+const blank=()=>({settings:{horizon:"",perspective:"",tiebreak:"",groundNotes:""},likelihood:{levels:[1,2,3,4,5].map(()=>({name:"",def:""}))},impact:{levels:[1,2,3,4,5].map(()=>({name:"",conf:"",integ:"",avail:"",priv:""}))},bands:{bandAction:"",appetite:""},limits:{limitations:""}});
+let state=blank();
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s)state=Object.assign(blank(),s)}catch(e){}
+let db=null;const $=s=>document.querySelector(s);
+function el(t,a,...k){const n=document.createElement(t);for(const x in a||{}){if(x==="class")n.className=a[x];else if(x==="text")n.textContent=a[x];else n.setAttribute(x,a[x])}k.forEach(c=>c&&n.append(c));return n}
+
+function bandOf(s){return s<=4?"low":s<=9?"med":s<=16?"high":"crit"}
+function drawGrid(){const g=$("#grid");g.textContent="";g.append(el("div",{class:"ax",text:"L \\ I"}));for(let i=1;i<=5;i++)g.append(el("div",{class:"ax",text:String(i)}));
+  for(let l=5;l>=1;l--){g.append(el("div",{class:"ax",text:"L"+l}));for(let i=1;i<=5;i++){const s=l*i;g.append(el("div",{class:"c b-"+bandOf(s),text:String(s)}))}}}
+
+function bindText(node,sec,key,idx,field){node.value=idx==null?state[sec][key]:state[sec].levels[idx][field];
+  node.addEventListener(node.tagName==="SELECT"?"change":"input",()=>{if(idx==null)state[sec][key]=node.value;else state[sec].levels[idx][field]=node.value;changed(sec)})}
+
+function render(){
+  ["horizon","perspective","tiebreak","groundNotes"].forEach(k=>bindText($("#"+k),"settings",k));
+  ["bandAction","appetite"].forEach(k=>bindText($("#"+k),"bands",k));bindText($("#limitations"),"limits","limitations");
+  const lb=$("#likBody");lb.textContent="";state.likelihood.levels.forEach((lv,i)=>{const r=el("tr");r.append(el("th",{class:"lvl",text:String(i+1)}));
+    const n=el("input",{type:"text",id:"lik-name-"+i,"aria-label":"Likelihood level "+(i+1)+" name",placeholder:["e.g. Rare","e.g. Unlikely","e.g. Possible","e.g. Likely","e.g. Almost certain"][i]});bindText(n,"likelihood",null,i,"name");
+    const d=el("textarea",{id:"lik-def-"+i,"aria-label":"Likelihood level "+(i+1)+" definition"});bindText(d,"likelihood",null,i,"def");
+    r.append(el("td",{},n),el("td",{},d));lb.append(r)});
+  const ib=$("#impBody");ib.textContent="";state.impact.levels.forEach((lv,i)=>{const r=el("tr");r.append(el("th",{class:"lvl",text:String(i+1)}));
+    const n=el("input",{type:"text",id:"imp-name-"+i,"aria-label":"Impact level "+(i+1)+" name",placeholder:["e.g. Negligible","e.g. Minor","e.g. Moderate","e.g. Major","e.g. Severe"][i]});bindText(n,"impact",null,i,"name");r.append(el("td",{},n));
+    DIMS.forEach(([k,lab])=>{const t=el("textarea",{id:"imp-"+k+"-"+i,"aria-label":lab+" at impact level "+(i+1)});bindText(t,"impact",null,i,k);r.append(el("td",{},t))});ib.append(r)});
+  drawGrid();refresh()}
+
+function filled(sec){const s=state[sec];
+  if(sec==="settings")return !!(s.horizon&&s.perspective&&s.tiebreak);
+  if(sec==="likelihood")return s.levels.every(l=>l.name.trim()&&l.def.trim());
+  if(sec==="impact")return s.levels.every(l=>l.name.trim()&&DIMS.every(([k])=>l[k].trim()));
+  if(sec==="bands")return !!(s.bandAction.trim()&&s.appetite.trim());
+  return !!s.limitations.trim()}
+function refresh(){["settings","likelihood","impact","bands","limits"].forEach(sec=>{const ok=filled(sec);const c=$("#chip-"+sec);c.textContent=ok?"Defined":"Open";c.className="chip"+(ok?" ok":"");$("#tk-"+sec).textContent=ok?"✓":""})}
+
+const timers={},writing={},dirty={};
+function changed(sec){refresh();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  if(!db){setSave("Saved in this browser only");return}setSave("Saving…");clearTimeout(timers[sec]);timers[sec]=setTimeout(()=>flush(sec),700)}
+async function flush(sec){if(writing[sec]){dirty[sec]=true;return}writing[sec]=true;
+  try{await db.doc("scales/"+sec).set(Object.assign(JSON.parse(JSON.stringify(state[sec])),{updatedAt:new Date().toISOString()}));setSave("Saved")}catch(e){setSave("Not saved: "+(e&&e.code||"error")+". Your edits are kept in this browser.")}
+  writing[sec]=false;if(dirty[sec]){dirty[sec]=false;flush(sec)}}
+function setSave(t){$("#saveState").textContent=t}
+
+const cell=t=>(t||"").trim().replace(/\|/g,"\\|").replace(/\n+/g,"<br>");
+function toMarkdown(){const s=state,L=["# Risk scoring scales","","Score = likelihood × impact. Method based on ISO 27005; no formal conformance is claimed.","","## Ground rules","",
+  "- **Time horizon:** "+(s.settings.horizon||"_not set_"),"- **Whose impact counts:** "+(s.settings.perspective||"_not set_"),"- **Borderline scores:** "+(s.settings.tiebreak||"_not set_"),""];
+  if(s.settings.groundNotes.trim())L.push(s.settings.groundNotes.trim(),"");
+  L.push("## Likelihood","","| Level | Name | Definition |","|---|---|---|");s.likelihood.levels.forEach((l,i)=>L.push("| "+(i+1)+" | "+cell(l.name)+" | "+cell(l.def)+" |"));
+  L.push("","## Impact","","The impact score is the highest of the four dimensions.","","| Level | Name | Confidentiality | Integrity | Availability | Privacy harm to individuals |","|---|---|---|---|---|---|");
+  s.impact.levels.forEach((l,i)=>L.push("| "+(i+1)+" | "+cell(l.name)+" | "+DIMS.map(([k])=>cell(l[k])).join(" | ")+" |"));
+  L.push("","## Bands","","| Score | Band |","|---|---|","| 1–4 | Low |","| 5–9 | Medium |","| 10–16 | High |","| 20–25 | Critical |","");
+  if(s.bands.bandAction.trim())L.push("**What each band means:** "+s.bands.bandAction.trim(),"");
+  if(s.bands.appetite.trim())L.push("**Reference risk appetite:** "+s.bands.appetite.trim(),"");
+  L.push("## Known limitations","",s.limits.limitations.trim()||"_Not written yet_","");return L.join("\n")}
+
+$("#copyBtn").addEventListener("click",()=>{const md=toMarkdown(),fb=$("#copyFallback");const show=()=>{fb.hidden=false;fb.value=md;fb.focus();fb.select();setSave("Select all and copy from the box below")};
+  try{navigator.clipboard.writeText(md).then(()=>setSave("Copied Markdown"),show)}catch(e){show()}});
+
+render();setSave("Saved in this browser only");
+(async()=>{let to;try{const got=await Promise.race([window.claude?.use?.("db"),new Promise(r=>{to=setTimeout(()=>r(null),10000)})]);clearTimeout(to);db=got||null;
+  if(db){const snap=await db.collection("scales").get();snap.docs.forEach(d=>{const v=d.data();if(v&&state[d.id]){delete v.updatedAt;Object.assign(state[d.id],v)}});render();setSave("Saved")}}catch(e){db=null;setSave("Saved in this browser only")}
+  try{const dl=await window.claude?.use?.("downloads");if(dl){const b=$("#dlBtn");b.hidden=false;b.addEventListener("click",async()=>{try{await dl.save({filename:"risk-scoring.md",data:toMarkdown()});setSave("Download started")}catch(e){setSave("Download cancelled")}})}}catch(e){}
+})();
+</script>
