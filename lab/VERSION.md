@@ -8,4 +8,4 @@
 | PostgreSQL image | postgres:16-alpine |
 | ClickHouse image | clickhouse/clickhouse-server:24.12-alpine |
 | Cloned | 2026-12-02 |
-| First started | |
+| First started | 2026-12-02 (Docker 29.10.1, WSL 2) |
