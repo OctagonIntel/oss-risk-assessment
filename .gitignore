@@ -1,0 +1,5 @@
+lab/plausible-ce/
+.env
+*.log
+.DS_Store
+Thumbs.db

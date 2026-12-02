@@ -1,0 +1,15 @@
+# One entry per risk. Every score needs a written reason.
+# Fields:
+#   id:            R-001
+#   title:         short description of the risk
+#   source:        threat IDs from the threat model, e.g. [T-003, P-001]
+#   likelihood:    1-5, see methodology/risk-scoring.md
+#   likelihood_reason:
+#   impact:        1-5 (highest of confidentiality, integrity, availability, privacy)
+#   impact_dimension: confidentiality | integrity | availability | privacy
+#   impact_reason:
+#   treatment:     mitigate | accept | transfer | avoid
+#   treatment_reason:
+#   controls:      [ISO 27001 Annex A refs, ASVS refs]
+#   borderline:    true if the score sits on a band boundary
+risks: []
